@@ -1,0 +1,20 @@
+{
+  "name": "bloom-currency-monitoring",
+  "version": "0.1.0",
+  "description": "Bloom Currency Monitoring",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test index.test.js",
+    "example": "node cli.js example.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": "github:Samapth-003/bloom-currency-monitoring",
+  "files": [
+    "index.js",
+    "cli.js",
+    "example.json"
+  ]
+}

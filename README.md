@@ -1,31 +1,58 @@
 # Bloom Currency Monitoring
 
-Phase 2 · Function 14 · [Open the fictional demo](https://samapth-003.github.io/bloom-infrastructure/?module=14)
+Function 14 of Bloom, a set of separate tools for Indian markets. This one works entirely on its own.
 
-Compare observed INR amounts per currency unit across the sample window. The latest market timestamp limits the series. A matching quote ID supplies observations when present.
+The rupee against major currencies, the true cost of sending or receiving money, and cover for importers and exporters.
 
-## Run or import
+## What it does
 
-Use Node 20 or later. No external packages or account are required. Run from this checkout.
+- Rupee rates with daily to yearly changes, range and volatility, and rates between foreign currencies
+- Converter between any two currencies
+- Full cost of sending money abroad or receiving it: bank margin, GST on money changing, fees and tax collected at source
+- Fair forward rate from the two interest rates
+- Number of NSE futures lots needed to cover a payment, with results at different rates
+
+## Use it
+
+**On a phone, tablet or computer.** Serve this folder from any web host, GitHub Pages included, and open `index.html`. Your browser can install it to the home screen, and it keeps working offline. Files you load stay on your device.
+
+**On your own computer.** With Node 22.13 or newer and nothing to install:
 
 ```sh
+npm start        # opens a local server and prints its address
 npm test
-node cli.js example.json
+node cli.js src/sample.json
 ```
+
+Opening `index.html` by double-clicking does not work, because browsers block script modules on `file://` pages. Use `npm start`.
+
+**From code.**
 
 ```js
-const bloom = require('./index.js')
-const data = require('./example.json')
-const {summary, records} = bloom.run(data)
-console.table(records)
+import { run } from "./src/index.js";
+const { summary, records, notes } = run(input);
 ```
 
-`node cli.js` also reads one input object on standard input. In a browser load `index.js` as a classic script and use `window.BloomModules["14"].run(data)`. The module has no storage or network side effects.
+`input` is `{ quotes }`, function 01 records for `FX:USDINR`, `FX:EURINR`, `FX:GBPINR` and `FX:JPYINR`. The yen is quoted for 100 units. `convert`, `forward`, `transfer`, `gstOnExchange`, `tcs` and `hedge` can be imported on their own.
 
-## Data contract
+## Data
 
-Upstream data comes from [01](https://github.com/Samapth-003/bloom-real-time-market-data). Supply `quotes`, `currencies` as illustrated in [example.json](example.json). Use the `records` arrays from version 1 views and timezone-qualified timestamps. Dates in daily series use India time. Monetary amounts use INR unless labeled otherwise. Missing metrics use null. Invalid inputs may throw TypeError.
+The page opens with sample data: invented companies, prices and events, always labelled. Load daily rates as CSV.
 
+## Rules and rates
 
+`src/rules.js` holds lot sizes, the GST slabs, the tax collected at source by purpose and date, and starting interest rates.
 
-[The integrated dashboard](https://github.com/Samapth-003/bloom-infrastructure/tree/main/terminal) includes this package. Test changes here, update the copy under `terminal/packages` and rebuild the dashboard. Examples are fictional and for descriptive research only.
+## Files
+
+| Path | Holds |
+|---|---|
+| `src/index.js` | The calculations. No network, storage or clock |
+| `src/rules.js` | Dated rates and contract terms, each with its source |
+| `src/page.js` | The page |
+| `src/lib.js`, `src/kit.js`, `src/kit.css` | File reading, statistics, forms and charts |
+| `shared/` | Unmodified copies of the Bloom contract files |
+| `server.js` | Optional server for the Bloom dashboard (`POST /v2/run`) |
+| `test/` | Tests, including published worked examples where there are any |
+
+For study and record keeping. Not investment or tax advice. It places no orders.

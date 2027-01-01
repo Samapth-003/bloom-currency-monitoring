@@ -1,24 +1,23 @@
 {
   "name": "bloom-currency-monitoring",
-  "version": "0.1.0",
-  "description": "Bloom Currency Monitoring",
-  "main": "index.js",
-  "type": "commonjs",
+  "version": "2.0.0",
+  "description": "The rupee against major currencies, the true cost of sending or receiving money, and cover for importers and exporters.",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "scripts": {
-    "test": "node --test index.test.js",
-    "example": "node cli.js example.json"
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "example": "node cli.js src/sample.json"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Samapth-003/bloom-infrastructure.git",
-    "directory": "terminal/packages/bloom-currency-monitoring"
-  },
-  "files": [
-    "index.js",
-    "cli.js",
-    "example.json"
-  ]
+    "url": "git+https://github.com/Samapth-003/bloom-currency-monitoring.git"
+  }
 }
